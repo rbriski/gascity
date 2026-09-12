@@ -34,6 +34,11 @@ row preservation, and runs `CALL DOLT_GC('--full')`.
   To skip only specific known-uncredentialed databases while others fetch and
   push normally, set `GC_DOLT_COMPACT_SKIP_FETCH_DBS=<db>[,<db>...]` instead.
 
+- `--retry-stale-pending-push` — Retry a stale deferred push only for an
+  explicitly named `--only-db` target. The command still fetches, verifies the
+  current remote head, and checks its ancestry before it can force-push; it
+  does not bypass those safeguards or the stale pending-GC guard.
+
 ## Examples
 
 ```bash
@@ -43,6 +48,9 @@ gc dolt compact --gc-only --only-db hq
 
 # Preview what a full reclaim pass would touch, without mutating Dolt.
 gc dolt compact --gc-only --dry-run
+
+# Re-verify and reconcile one manually reviewed stale deferred push.
+gc dolt compact --retry-stale-pending-push --only-db beads
 ```
 
 See `docs/troubleshooting/dolt-bloat-recovery.md` for the full bloat-recovery
